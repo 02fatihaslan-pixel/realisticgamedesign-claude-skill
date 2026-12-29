@@ -52,7 +52,7 @@ everything is built with them, using code that has already been run. Then it loo
 **Claude Code**
 
 ```
-claude plugin marketplace add 02fatihaslan-pixel/realisticgamedesign
+claude plugin marketplace add 02fatihaslan-pixel/realisticgamedesign-claude-skill
 claude plugin install realisticgamedesign@realisticgamedesign
 ```
 
