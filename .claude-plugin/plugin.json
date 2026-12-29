@@ -1,0 +1,8 @@
+{
+  "name": "realisticgamedesign",
+  "version": "2.0.0",
+  "description": "3D games in the style their maker wants, realistic by default: asks for style and settings first, then builds with graphics techniques, a tested three.js kit, a rigged human, Blender scripts for quads, UVs and baking, game feel and performance.",
+  "author": { "name": "Fatih Aslan" },
+  "license": "MIT",
+  "keywords": ["game", "3d", "style", "threejs", "webgpu", "graphics", "blender", "unity", "unreal", "godot", "game-feel"]
+}

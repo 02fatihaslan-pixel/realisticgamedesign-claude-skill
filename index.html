@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>realisticgamedesign: examples</title>
+    <link rel="icon" href=".claude-plugin/icon.png" />
+    <style>
+      :root {
+        color-scheme: dark;
+        --ink: #ece7dc;
+        --soft: #a9a496;
+        --line: #37362f;
+        --ground: #171814;
+        --lamp: #f0b35a;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--ground);
+        color: var(--ink);
+        font: 17px/1.55 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+      }
+      main {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: clamp(28px, 6vw, 72px) clamp(18px, 4vw, 40px);
+      }
+      h1 {
+        margin: 0 0 10px;
+        font-weight: 500;
+        font-size: clamp(32px, 6vw, 58px);
+        line-height: 1.05;
+        letter-spacing: -0.015em;
+      }
+      p {
+        max-width: 62ch;
+        margin: 0 0 14px;
+        color: var(--soft);
+      }
+      ul {
+        list-style: none;
+        margin: clamp(26px, 5vw, 48px) 0;
+        padding: 0;
+        display: grid;
+        gap: 28px;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr));
+      }
+      li a {
+        display: block;
+        color: inherit;
+        text-decoration: none;
+      }
+      img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        object-fit: cover;
+        border: 1px solid var(--line);
+      }
+      b {
+        display: block;
+        margin-top: 12px;
+        font-size: 21px;
+        font-weight: 500;
+      }
+      li span {
+        color: var(--soft);
+      }
+      a:hover b,
+      a:focus-visible b {
+        color: var(--lamp);
+      }
+      a:focus-visible {
+        outline: 2px solid var(--lamp);
+        outline-offset: 6px;
+      }
+      p a {
+        color: var(--lamp);
+      }
+      code {
+        font:
+          14px/1.4 ui-monospace,
+          Consolas,
+          monospace;
+        color: var(--ink);
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Games that look real</h1>
+      <p>Six pages made with the three.js kit of the realisticgamedesign skill. Best on a computer with a graphics card.</p>
+      <p>
+        Add <code>?quality=low</code>, <code>medium</code>, <code>high</code> or <code>ultra</code> to an address; <code>F3</code> shows the frame rate. Slow on a
+        laptop? Give the browser the strong graphics chip in the settings of the system.
+      </p>
+      <ul>
+        <li>
+          <a href="examples/styles/">
+            <img src="docs/images/styles.jpg" alt="The same village in seven styles, from realistic to toon and neon" />
+            <b>Seven styles</b><span>One village. Every setting is a slider.</span>
+          </a>
+        </li>
+        <li>
+          <a href="examples/before-after/">
+            <img src="docs/images/village-before-after.jpg" alt="A village of plain boxes, and the same village with stone, grass and people" />
+            <b>Before and after</b><span>A village and a platformer. One switch, same game code.</span>
+          </a>
+        </li>
+        <li>
+          <a href="examples/model-viewer/">
+            <img src="docs/images/model-viewer.jpg" alt="A hydrant as sculpt, wireframe, UV checker and finished model" />
+            <b>Model viewer</b><span>Wireframe, UVs and baked maps. Drop your own GLB on it.</span>
+          </a>
+        </li>
+        <li>
+          <a href="examples/five-lanterns/">
+            <img src="docs/images/five-lanterns.jpg" alt="A mountain valley at dusk with burning lanterns" />
+            <b>Five Lanterns</b><span>Light the lanterns before the night comes.</span>
+          </a>
+        </li>
+        <li>
+          <a href="skills/realisticgamedesign/assets/threejs/">
+            <img src="docs/images/starter.jpg" alt="A hiker seen from behind, walking along a river towards mountains" />
+            <b>Starter scene</b><span>Where a new game outdoors begins.</span>
+          </a>
+        </li>
+        <li>
+          <a href="skills/realisticgamedesign/assets/threejs/interior/">
+            <img src="docs/images/interior.jpg" alt="A dark metro platform with a man under a flickering lamp" />
+            <b>Last Stop</b><span>Where a game indoors begins. Headphones help.</span>
+          </a>
+        </li>
+      </ul>
+      <p><a href="https://github.com/02fatihaslan-pixel/realisticgamedesign">Code, guides and installation on GitHub</a></p>
+    </main>
+  </body>
+</html>

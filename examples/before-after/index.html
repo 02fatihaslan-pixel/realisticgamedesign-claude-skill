@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Before and after</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        overflow: hidden;
+        background: #20262b;
+        color: #fff;
+        font:
+          15px/1.5 system-ui,
+          sans-serif;
+      }
+      .pane {
+        position: fixed;
+        inset: 0;
+      }
+      #before {
+        clip-path: inset(0 calc(100% - var(--cut)) 0 0);
+      }
+      :root {
+        --cut: 50%;
+      }
+      #line {
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        left: var(--cut);
+        width: 3px;
+        margin-left: -1.5px;
+        background: #fff;
+      }
+      #cut {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 22px;
+        width: min(560px, 86vw);
+        margin: auto;
+        accent-color: #fff;
+      }
+      .tag {
+        position: fixed;
+        top: 16px;
+        padding: 5px 12px;
+        border-radius: 5px;
+        background: #000a;
+      }
+      #tb {
+        left: 16px;
+      }
+      #ta {
+        right: 16px;
+      }
+      #scene {
+        position: fixed;
+        top: 16px;
+        left: 50%;
+        transform: translateX(-50%);
+        padding: 5px 10px;
+        border: 0;
+        border-radius: 5px;
+        background: #000a;
+        color: #fff;
+        font: inherit;
+      }
+      #text {
+        position: fixed;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        padding: 10px 18px;
+        border-radius: 8px;
+        background: #000c;
+      }
+    </style>
+    <script type="importmap">
+      {
+        "imports": {
+          "kit/": "../../skills/realisticgamedesign/assets/threejs/kit/",
+          "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.webgpu.js",
+          "three/webgpu": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.webgpu.js",
+          "three/tsl": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.tsl.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <div class="pane" id="after"></div>
+    <div class="pane" id="before"></div>
+    <div id="line"></div>
+    <div class="tag" id="tb">Before</div>
+    <div class="tag" id="ta">After</div>
+    <select id="scene" aria-label="Scene">
+      <option value="village">Village</option>
+      <option value="platformer">Platformer</option>
+    </select>
+    <input id="cut" type="range" min="0" max="100" value="50" aria-label="Compare before and after" />
+    <div id="text">Loading</div>
+    <script type="module" src="main.js"></script>
+  </body>
+</html>

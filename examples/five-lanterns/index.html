@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Five Lanterns</title>
+    <meta
+      name="description"
+      content="A small first-person game in a river valley at dusk, made with the realisticgamedesign skill and three.js."
+    />
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Marcellus&family=Alegreya+Sans:wght@400;500;700&display=swap');
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        background: linear-gradient(#1f3a57 0%, #58768f 38%, #d8a870 60%, #2b322b 61%, #10191b 100%);
+        overflow: hidden;
+        font:
+          17px/1.5 'Alegreya Sans',
+          system-ui,
+          sans-serif;
+        color: #f6efe0;
+        -webkit-user-select: none;
+        user-select: none;
+      }
+      #scene {
+        position: fixed;
+        inset: 0;
+        touch-action: none;
+        opacity: 0;
+        transition: opacity 1.4s;
+      }
+      #scene.ready {
+        opacity: 1;
+      }
+      #bar {
+        width: min(420px, 78vw);
+        height: 6px;
+        margin-top: 22px;
+        border-radius: 3px;
+        background: #f6efe033;
+        overflow: hidden;
+      }
+      #bar i {
+        display: block;
+        height: 100%;
+        width: 0;
+        background: #ffb74a;
+        transition: width 0.3s;
+      }
+      .screen {
+        position: fixed;
+        inset: 0;
+        display: grid;
+        align-content: end;
+        justify-items: start;
+        padding: clamp(20px, 6vw, 72px);
+        background: linear-gradient(to top, #0b1214e6 0%, #0b121499 34%, #0b121400 68%);
+        transition: opacity 0.8s;
+        z-index: 5;
+      }
+      .screen[hidden],
+      .row[hidden] {
+        display: none;
+      }
+      h1 {
+        margin: 0;
+        font:
+          400 clamp(44px, 9vw, 88px)/1 'Marcellus',
+          Georgia,
+          serif;
+      }
+      .screen p {
+        margin: 12px 0 0;
+        max-width: 46ch;
+        text-shadow: 0 1px 8px #0b1214;
+      }
+      button {
+        font:
+          700 17px/1 'Alegreya Sans',
+          system-ui,
+          sans-serif;
+        color: #1b1206;
+        background: #ffb74a;
+        border: 0;
+        border-radius: 6px;
+        min-height: 48px;
+        padding: 0 26px;
+        cursor: pointer;
+      }
+      button:hover {
+        background: #ffc66d;
+      }
+      button:focus-visible,
+      select:focus-visible,
+      input:focus-visible {
+        outline: 3px solid #fff;
+        outline-offset: 3px;
+      }
+      .row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+        align-items: center;
+        margin-top: 24px;
+      }
+      select {
+        font:
+          500 16px/1 'Alegreya Sans',
+          system-ui,
+          sans-serif;
+        color: #f6efe0;
+        background: #1c292ccc;
+        border: 1px solid #f6efe055;
+        border-radius: 6px;
+        min-height: 48px;
+        padding: 0 12px;
+      }
+      label {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        min-height: 48px;
+      }
+      input[type='checkbox'] {
+        width: 20px;
+        height: 20px;
+        accent-color: #ffb74a;
+      }
+      #hud {
+        position: fixed;
+        top: 18px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        gap: 16px;
+        align-items: center;
+        font-weight: 500;
+        text-shadow: 0 1px 6px #0b1214;
+        opacity: 0;
+        transition: opacity 0.6s;
+        white-space: nowrap;
+      }
+      #hud.on,
+      #hint.on {
+        opacity: 1;
+      }
+      #dots {
+        display: flex;
+        gap: 9px;
+      }
+      #dots i {
+        width: 13px;
+        height: 13px;
+        border-radius: 50%;
+        border: 2px solid #f6efe0cc;
+      }
+      #dots i.lit {
+        background: #ffb74a;
+        border-color: #ffdca0;
+        box-shadow: 0 0 14px #ffb74a;
+      }
+      #arrow {
+        display: inline-block;
+        width: 0;
+        height: 0;
+        border: 7px solid transparent;
+        border-bottom: 13px solid #f6efe0;
+        transform-origin: 50% 66%;
+      }
+      #hint {
+        position: fixed;
+        left: 50%;
+        bottom: 13%;
+        transform: translateX(-50%);
+        padding: 10px 18px;
+        border-radius: 6px;
+        background: #0b1214c4;
+        opacity: 0;
+        transition: opacity 0.3s;
+        pointer-events: none;
+        text-align: center;
+        max-width: 90vw;
+      }
+      #light {
+        position: fixed;
+        right: 26px;
+        bottom: 34px;
+        display: none;
+      }
+      #stick {
+        position: fixed;
+        left: 24px;
+        bottom: 28px;
+        width: 116px;
+        height: 116px;
+        border-radius: 50%;
+        border: 2px solid #f6efe055;
+        display: none;
+        pointer-events: none;
+      }
+      #stick b {
+        position: absolute;
+        left: 37px;
+        top: 37px;
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        background: #f6efe088;
+      }
+      @media (pointer: coarse) {
+        #stick.on {
+          display: block;
+        }
+        #hint {
+          bottom: 30%;
+        }
+      }
+    </style>
+    <script type="importmap">
+      {
+        "imports": {
+          "kit/": "../../skills/realisticgamedesign/assets/threejs/kit/",
+          "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.webgpu.js",
+          "three/webgpu": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.webgpu.js",
+          "three/tsl": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.tsl.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <div id="scene"></div>
+    <div id="hud">
+      <span id="dots"><i></i><i></i><i></i><i></i><i></i></span><span id="arrow"></span><span id="far"></span>
+    </div>
+    <div id="hint"></div>
+    <div id="stick"><b></b></div>
+    <button id="light"></button>
+    <section class="screen" id="menu">
+      <h1 id="title"></h1>
+      <p id="status"></p>
+      <div id="bar"><i></i></div>
+      <p id="keys"></p>
+      <div class="row" id="row" hidden>
+        <button id="start" disabled></button>
+        <select id="quality"></select>
+        <label><input type="checkbox" id="calm" /><span id="calmText"></span></label>
+      </div>
+    </section>
+    <script type="module" src="game.js"></script>
+  </body>
+</html>

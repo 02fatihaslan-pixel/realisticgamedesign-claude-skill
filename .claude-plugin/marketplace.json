@@ -1,0 +1,12 @@
+{
+  "name": "realisticgamedesign",
+  "owner": { "name": "Fatih Aslan" },
+  "description": "Realistic 3D game design for Claude",
+  "plugins": [
+    {
+      "name": "realisticgamedesign",
+      "source": "./",
+      "description": "3D games in the style their maker wants: questions first, seven styles, techniques, three.js kit, characters, Blender scripts, game feel, performance."
+    }
+  ]
+}
